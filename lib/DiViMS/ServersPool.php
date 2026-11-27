@@ -568,7 +568,7 @@ class ServersPool
         //Parse data
 
         $line_count = count($table);
-        $entries = $line_count / 9;
+        $entries = $line_count / 10;
 
         if ($entries != $this->config->get('pool_size')) {
             $this->logger->critical("Scalelite 'servers' polling: Server entries count does not match pool size.", ['pool_size' => $this->config->get('pool_size'), 'result_count' => $entries]);
@@ -577,18 +577,19 @@ class ServersPool
             $this->logger->info("Scalelite 'servers' polling OK: $entries server entries matches pool size.");
         }
 
-        for ($i = 0; $i < $line_count; $i += 9) {
+        for ($i = 0; $i < $line_count; $i += 10) {
             $id = substr($table[$i], 4);
             preg_match('#https://([^/]+)#', $table[$i + 1], $matches);
             $domain = $matches[1];
             $secret = substr(trim($table[$i + 2]), 8);
             //$scalelite_state = trim($table[$i + 3]);
-            $load = substr(trim($table[$i + 4]), 6);
+            //$state_changed_at = trim(substr(trim($table[$i + 4]), 18));
+            $load = substr(trim($table[$i + 5]), 6);
             $load = ($load == 'unavailable') ? -1.0 : floatval($load);
-            $load_multiplier = floatval(substr(trim($table[$i + 5]), 17));
-            //$bbb_version = substr(trim($table[$i + 6]), 14);
-            $scalelite_tag = substr(trim($table[$i + 7]), 5);
-            //$scalelite_status = trim($table[$i + 8]);
+            $load_multiplier = floatval(substr(trim($table[$i + 6]), 17));
+            //$bbb_version = substr(trim($table[$i + 7]), 14);
+            $scalelite_tag = substr(trim($table[$i + 8]), 5);
+            //$scalelite_status = trim($table[$i + 9]);
 
             //Add to existing indexed data
             $data[$domain] = $data[$domain] ?? [];
