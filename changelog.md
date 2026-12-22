@@ -1,5 +1,9 @@
 # Changelog
 
+## [v3.8] - 2026-12-22
+## Fix 
+- Breaking CHANGE for scalelite 1.9.0.1 compatibility, new state_change to servers rake api on scalelite
+
 ## [v3.7] - 2026-01-09
 ## Add
 - Certificate validity date check
